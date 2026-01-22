@@ -1,0 +1,38 @@
+﻿@model Satistemsilcisi4.Models.Sirket
+
+@{
+    ViewBag.Title = "Yeni Şirket Ekle";
+
+}
+
+<h2>Yeni Şirket Ekle</h2>
+
+@using (Html.BeginForm("Create", "Sirket", FormMethod.Post))
+{
+    <div>
+        Firma Adı<br />
+        @Html.TextBoxFor(x => x.Ad)
+    </div>
+
+    <div>
+        Yetkili Kişi<br />
+        @Html.TextBoxFor(x => x.YetkiliKisi)
+    </div>
+
+    <div>
+        Telefon<br />
+        @Html.TextBoxFor(x => x.Telefon)
+    </div>
+
+    <div>
+        Email<br />
+        @Html.TextBoxFor(x => x.Email)
+    </div>
+
+    <br />
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+
+}
+
+<br />
+@Html.ActionLink("Geri dön", "Index")

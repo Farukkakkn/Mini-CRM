@@ -1,0 +1,54 @@
+﻿@model Satistemsilcisi4.Models.Sirket
+
+@{
+   
+}
+
+<h2>@Model.Ad</h2>
+
+<p>
+    <b>Yetkili:</b> @Model.YetkiliKisi <br />
+    <b>Telefon:</b> @Model.Telefon <br />
+    <b>Email:</b> @Model.Email <br />
+    <b>Oluşturulma Tarihi:</b> @Model.OlusturulmaTarihi
+</p>
+
+<hr />
+
+<h3>Görüşmeler</h3>
+<p>
+    <a href="@Url.Action("Create", "Gorusme", new { sirketId = Model.Id })">
+        + Bu firmaya görüşme ekle
+    </a>
+</p>
+
+
+@if (Model.Gorusmeler == null || !Model.Gorusmeler.Any())
+{
+    <p>Bu firmaya ait görüşme yok.</p>
+}
+else
+{
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Tarih</th>
+            <th>Tür</th>
+            <th>Not</th>
+            <th>Sonraki Aksiyon</th>
+        </tr>
+
+        @foreach (var g in Model.Gorusmeler)
+        {
+            <tr>
+                <td>@g.GorusmeTarihi</td>
+                <td>@g.GorusmeTuru</td>
+                <td>@g.GorusmeNotu</td>
+                <td>@g.SonrakiAksiyonTarihi</td>
+            </tr>
+        }
+    </table>
+}
+
+<br />
+<a href="/Sirket/Index">Geri dön</a>
+

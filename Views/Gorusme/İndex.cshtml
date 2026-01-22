@@ -1,0 +1,35 @@
+﻿@model List<Satistemsilcisi4.Models.Gorusme>
+
+@{
+    
+}
+
+<h2>Görüşme Listesi</h2>
+
+<p>
+    <a href="/Gorusme/Create">Yeni Görüşme Ekle</a>
+</p>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>FirmaId</th>
+        <th>Görüşme Tarihi</th>
+        <th>Tür</th>
+        <th>Not</th>
+        <th>Sonraki Aksiyon</th>
+    </tr>
+
+    @foreach (var g in Model)
+    {
+        <tr>
+            <td>@g.SirketId</td>
+            <td>@g.GorusmeTarihi.ToString("dd.MM.yyyy")</td>
+            <td>@g.GorusmeTuru</td>
+            <td>@g.GorusmeNotu</td>
+            <td>@(g.SonrakiAksiyonTarihi.HasValue ? g.SonrakiAksiyonTarihi.Value.ToString("dd.MM.yyyy") : "-")</td>
+        </tr>
+    }
+</table>
+
+<br />
+<a href="/Sirket/Index">Şirketlere dön</a>

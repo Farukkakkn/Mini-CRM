@@ -1,0 +1,74 @@
+﻿@model Satistemsilcisi4.Models.Gorusme
+
+@{
+
+}
+
+<h2>Yeni Görüşme Ekle</h2>
+
+@using (Html.BeginForm("Create", "Gorusme", FormMethod.Post))
+{
+    <div>
+        Firma:
+        @Html.DropDownListFor(x => x.SirketId, (SelectList)ViewBag.Sirketler, "Firma Seçiniz")
+
+    </div>
+    <br />
+
+    <div>
+        Görüşme Tarihi:
+        @Html.TextBoxFor(x => x.GorusmeTarihi, new { type = "date", min = "1900-01-01", max = "2099-12-31", id = "GorusmeTarihi" })
+
+    </div>
+    <br />
+
+    <div>
+        Görüşme Notu:
+        @Html.TextAreaFor(x => x.GorusmeNotu)
+    </div>
+    <br />
+
+    <div>
+        Görüşme Türü:
+        @Html.DropDownListFor(x => x.GorusmeTuru,
+            new SelectList(new[] { "Telefon", "Yüz yüze", "Online" }))
+    </div>
+    <br />
+
+    <div>
+        Sonraki Aksiyon Tarihi (opsiyonel):
+        @Html.TextBoxFor(x => x.SonrakiAksiyonTarihi, new { type = "date", min = "1900-01-01", max = "2099-12-31", id = "SonrakiAksiyonTarihi" })
+    </div>
+    <br />
+
+    <button type="submit">Kaydet</button>
+    <br />
+    <a href="/Sirket/Details/@Model.SirketId">← Firmaya geri dön</a>
+
+    
+    <script>    //Js
+        function yilKontrol(inputId) {
+            const el = document.getElementById(inputId);
+            if (!el || !el.value) return true; 
+
+            
+            const yil = parseInt(el.value.split("-")[0], 10);
+            if (isNaN(yil) || yil < 1900 || yil > 2099) {
+                alert("Yıl 4 haneli olmalı ve 1900-2099 arasında olmalı.");
+                el.focus();
+                return false;
+            }
+            return true;
+        }
+
+        document.querySelector("form").addEventListener("submit", function (e) {
+            const ok1 = yilKontrol("GorusmeTarihi");
+            const ok2 = yilKontrol("SonrakiAksiyonTarihi");
+            if (!(ok1 && ok2)) e.preventDefault();
+        });
+    </script>
+
+}
+
+<br />
+
